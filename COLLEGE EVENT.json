@@ -1,0 +1,336 @@
+{
+  "name": "COLLEGE EVENT",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "=13igJDcUg_n9wl8FvexVdB4mf_HToPSeG26nVBlygyEA",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 11725786,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13igJDcUg_n9wl8FvexVdB4mf_HToPSeG26nVBlygyEA/edit#gid=11725786"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "74b19d49-f27c-455b-aad0-94e0a5d48a16",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "NYLDjKPgeSSJdISa",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "71fb2201-024c-4b34-8e7a-9e8aaf7ff568",
+              "name": "STUDENT NAME",
+              "value": "={{$json[\"STUDENT NAME\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "59d3fd81-4e63-4320-9e51-13d9313f8fb9",
+              "name": "EMAIL ID",
+              "value": "={{$json[\"EMAIL ID\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "dfb41c6b-26b4-48a1-a063-58a058730fc5",
+              "name": "PHONE NUMBER",
+              "value": "={{$json[\"PHONE NUMBER\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "37cebd33-87c8-4dc5-8cda-d1d8f319eb7b",
+              "name": "DEPARTMENT",
+              "value": "={{$json[\"DEPARTMENT\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "c9e5a602-fc2f-4190-8040-9311672c99ae",
+              "name": "EVENT NAME",
+              "value": "={{$json[\"EVENT NAME\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "42bf70aa-d06b-48db-b6c7-cf4ac40520ad",
+              "name": "REGID",
+              "value": "={{\"EVT-\" + Date.now()}}",
+              "type": "string"
+            },
+            {
+              "id": "3219c4bd-5b42-439c-87ce-3bfd476d1136",
+              "name": "REG ID",
+              "value": "=EVT-{{$now.toMillis()}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7f841437-6ec7-41bf-8b5b-deff03082755",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "13igJDcUg_n9wl8FvexVdB4mf_HToPSeG26nVBlygyEA",
+          "mode": "list",
+          "cachedResultName": "COLLEGE EVENT ORGANISATION",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13igJDcUg_n9wl8FvexVdB4mf_HToPSeG26nVBlygyEA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 11725786,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13igJDcUg_n9wl8FvexVdB4mf_HToPSeG26nVBlygyEA/edit#gid=11725786"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "EMAIL ID": "={{$json[\"EMAIL ID\"]}}",
+            "STUDENT NAME": "={{$json[\"STUDENT NAME\"]}}",
+            "PHONE NUMBER": "={{$json[\"PHONE NUMBER\"]}}",
+            "DEPARTMENT": "={{$json[\"DEPARTMENT\"]}}",
+            "EVENT NAME": "={{$json[\"EVENT NAME\"]}}",
+            "PAYMENT DONE?": "NO"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "STUDENT NAME",
+              "displayName": "STUDENT NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EMAIL ID",
+              "displayName": "EMAIL ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PHONE NUMBER",
+              "displayName": "PHONE NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "DEPARTMENT",
+              "displayName": "DEPARTMENT",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EVENT NAME",
+              "displayName": "EVENT NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PAYMENT DONE?",
+              "displayName": "PAYMENT DONE?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        0
+      ],
+      "id": "eb797bc5-a106-4972-a4dc-0dde1f5ac3ad",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nR4QH87IMqCQ2Ip3",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0fb029d8-d2bc-40f7-ad29-581e940f37ca",
+              "leftValue": "={{$json[\"PAYMENT DONE?\"]}}",
+              "rightValue": "NO",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        0
+      ],
+      "id": "bc0f7951-2772-4bf8-90d5-b514efc31945",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json[\"EMAIL ID\"]}}",
+        "subject": "=Event Registration Confirmation 🎉",
+        "message": "=Hello {{$json[\"STUDENT NAME\"]}},  Your registration is successful ✅  Event: {{$json[\"EVENT NAME\"]}} Registration ID: {{$json[\"REGID\"]}}  Thank you!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        561.4861263777498,
+        2.452561284106082
+      ],
+      "id": "58f68781-3633-4c91-b182-5a3beef685dd",
+      "name": "Send a message",
+      "webhookId": "21618b44-99d4-4277-a628-04553b1ebd8f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "yulK0e5KVBG2zJfi",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1
+  },
+  "versionId": "29720949-265e-4700-9082-0e3273ad6dd4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "909f714145e35df6568ff35cbec82e5980798c188b2abb69e71e683182c4e896"
+  },
+  "id": "GOCge76vIcIPRw91",
+  "tags": []
+}
